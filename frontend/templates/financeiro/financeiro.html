@@ -1,0 +1,76 @@
+{% extends 'interface/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <!-- Cabeçalho do Card com a cor primária do seu base.html -->
+                <div class="card-header text-white p-3" style="background-color: var(--primary-color);">
+                    <h4 class="mb-0 text-center">Nova Movimentação</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Campo: Tipo -->
+                        <div class="mb-3">
+                            <label for="tipo" class="form-label fw-bold">Tipo de Operação</label>
+                            <select name="tipo" id="tipo" class="form-select border-2">
+                                <option value="entrada" style="color: var(--secondary-color); font-weight: bold;">↑ Entrada</option>
+                                <option value="saida" class="text-danger fw-bold">↓ Saída</option>
+                            </select>
+                            <div class="form-text">Selecione se o dinheiro está entrando ou saindo do caixa.</div>
+                        </div>
+
+                        <!-- Campo: Valor -->
+                        <div class="mb-3">
+                            <label for="valor" class="form-label fw-bold">Valor (R$)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light fw-bold text-muted">R$</span>
+                                <input type="number" step="0.01" name="valor" id="valor" class="form-control border-2" placeholder="0,00" required>
+                            </div>
+                        </div>
+
+                        <!-- Campo: Descrição -->
+                        <div class="mb-4">
+                            <label for="descricao" class="form-label fw-bold">Descrição</label>
+                            <textarea name="descricao" id="descricao" rows="3" class="form-control border-2" placeholder="Ex: Pagamento de fornecedor, Venda de produto..." required></textarea>
+                        </div>
+
+                        <!-- Botão Registrar -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-custom btn-lg shadow-sm">
+                                <i class="bi bi-check-circle"></i> Registrar Movimentação
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Link para voltar -->
+            <div class="text-center mt-3">
+                <a href="{% url 'home' %}" class="text-decoration-none text-muted small">
+                    &larr; Voltar para o Painel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilização para dar foco aos inputs quando clicados */
+    .form-control:focus, .form-select:focus {
+        border-color: var(--secondary-color) !important;
+        box-shadow: 0 0 0 0.25rem rgba(46, 139, 87, 0.25);
+    }
+
+    /* Estilo para o campo de Valor ficar com fonte maior */
+    #valor {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--primary-color);
+    }
+</style>
+{% endblock %}

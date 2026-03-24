@@ -1,0 +1,68 @@
+{% extends 'interface/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row text-center mb-5">
+        <div class="col">
+            <h1 class="display-5 fw-bold" style="color: #0c2d48;">
+                Bem-vindo, {{ usuario|capfirst }}!
+            </h1>
+            <p class="lead text-muted">Painel de Controle de Gestão Financeira</p>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+
+        <div class="col">
+            <a href="{% url 'financeiro' %}" class="card h-100 text-decoration-none shadow-sm p-4 text-center border-0">
+                <div class="card-body">
+                    <div class="mb-3"><i class="bi bi-cash-coin fs-1" style="color: #2e8b57;"></i></div>
+                    <h5 class="card-title fw-bold" style="color: #0c2d48;">Financeiro</h5>
+                    <p class="card-text text-muted small">Registrar novas entradas ou saídas de caixa.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col">
+            <a href="{% url 'relatorio' %}" class="card h-100 text-decoration-none shadow-sm p-4 text-center border-0">
+                <div class="card-body">
+                    <div class="mb-3"><i class="bi bi-pie-chart fs-1" style="color: #0c2d48;"></i></div>
+                    <h5 class="card-title fw-bold" style="color: #0c2d48;">Relatórios</h5>
+                    <p class="card-text text-muted small">Análise de saldos, entradas e despesas.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col">
+            <form action="{% url 'logout' %}" method="post" id="logout-form" class="h-100">
+                {% csrf_token %}
+                <button type="submit" class="card h-100 w-100 text-decoration-none shadow-sm p-4 text-center border-0" style="background-color: #fce4e4; cursor: pointer;">
+                    <div class="card-body">
+                        <div class="mb-3"><i class="bi bi-box-arrow-right fs-1" style="color: #dc3545;"></i></div>
+                        <h5 class="card-title fw-bold" style="color: #dc3545;">Sair</h5>
+                        <p class="card-text text-muted small">Encerrar sua sessão com segurança.</p>
+                    </div>
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: all 0.3s ease;
+        border-radius: 15px;
+    }
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.1) !important;
+        border: 1px solid #0c2d48 !important;
+    }
+    /* Remove estilos padrão do botão para parecer um card */
+    button.card {
+        display: block;
+        padding: 0;
+    }
+</style>
+{% endblock %}

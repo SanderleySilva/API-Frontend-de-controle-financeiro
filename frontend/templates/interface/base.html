@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Financeiro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0c2d48; /* Azul Escuro (Confiança) */
+            --secondary-color: #057800; /* Verde (Finanças/Crescimento) */
+            --bg-light: #f8f9fa;
+        }
+        body { background-color: var(--bg-light); }
+        .navbar { background-color: var(--primary-color) !important; }
+        .btn-custom { background-color: var(--secondary-color); color: white; }
+        footer { margin-top: 50px; border-top: 1px solid #dee2e6; padding: 20px 0; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">FinanceiroCorp</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sistema Financeiro - Gestão e Transparência</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends 'interface/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 text-center">
+                <div class="card-header bg-transparent border-0 pt-4">
+                    <h5 class="text-muted text-uppercase fw-bold" style="letter-spacing: 1px;">Saldo Consolidado</h5>
+                </div>
+                <div class="card-body pb-5">
+                    <h1 class="display-3 fw-bold {% if saldo >= 0 %}text-success{% else %}text-danger{% endif %}">
+                        R$ {{ saldo|floatformat:2 }}
+                    </h1>
+
+                    <div class="mt-4">
+                        {% if saldo >= 0 %}
+                            <span class="badge rounded-pill bg-success px-3 py-2">
+                                <i class="bi bi-graph-up-arrow"></i> Saúde Financeira Positiva
+                            </span>
+                        {% else %}
+                            <span class="badge rounded-pill bg-danger px-3 py-2">
+                                <i class="bi bi-exclamation-triangle"></i> Atenção ao Déficit
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light border-0 py-3">
+                    <div class="row">
+                        <div class="col text-center border-end">
+                            <small class="text-muted d-block">Data do Cálculo</small>
+                            <span class="fw-bold">{% now "d/m/Y" %}</span>
+                        </div>
+                        <div class="col text-center">
+                            <small class="text-muted d-block">Status</small>
+                            <span class="badge bg-secondary">Atualizado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'relatorio' %}" class="btn btn-outline-secondary btn-sm">
+                    &larr; Voltar para Relatórios
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+        transition: transform 0.3s;
+    }
+    .display-3 {
+        letter-spacing: -2px;
+    }
+</style>
+{% endblock %}

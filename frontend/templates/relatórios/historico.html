@@ -1,0 +1,84 @@
+{% extends 'interface/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-6 fw-bold" style="color: var(--primary-color);">Extrato Geral</h1>
+            <p class="text-muted">Histórico completo de entradas e saídas.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <div class="p-3 bg-white shadow-sm rounded-3 border-start border-5 border-secondary">
+                <small class="text-uppercase fw-bold text-muted d-block">Movimentações Totais</small>
+                <h3 class="fw-bold mb-0 text-dark">{{ transacoes|length }} Registros</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Data</th>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th class="text-end pe-4">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for trans in transacoes %}
+                        <tr>
+                            <td class="ps-4 text-muted">{{ trans.data|date:"d/m/Y" }}</td>
+                            <td class="fw-bold">{{ trans.descricao }}</td>
+                            <td>
+                                {% if trans.tipo == 'entrada' %}
+                                    <span class="badge rounded-pill bg-success-subtle text-success border border-success">Entrada</span>
+                                {% else %}
+                                    <span class="badge rounded-pill bg-danger-subtle text-danger border border-danger">Saída</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end pe-4 fw-bold {% if trans.tipo == 'entrada' %}text-success{% else %}text-danger{% endif %}">
+                                {% if trans.tipo == 'entrada' %}+{% else %}-{% endif %} R$ {{ trans.valor|floatformat:2 }}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-5 text-muted">
+                                <i class="bi bi-info-circle d-block mb-2 fs-2"></i>
+                                Nenhuma transação encontrada.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-between">
+        <a href="{% url 'relatorio' %}" class="btn btn-outline-secondary">
+            &larr; Voltar
+        </a>
+        <button onclick="window.print()" class="btn btn-dark shadow-sm">
+            <i class="bi bi-printer"></i> Imprimir Extrato
+        </button>
+    </div>
+</div>
+
+<style>
+    .table thead th {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+    }
+    .table tbody tr { transition: background 0.2s; }
+    .table tbody td { padding: 1.1rem 0.75rem; vertical-align: middle; }
+
+    /* Cores suaves para os badges */
+    .bg-success-subtle { background-color: #e8f5e9; }
+    .bg-danger-subtle { background-color: #ffebee; }
+</style>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'interface/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card shadow border-0 p-4">
+                <h2 class="text-center mb-4" style="color: #0c2d48;">Acesso ao Sistema</h2>
+                
+                {% if form.errors %}
+                    <div class="alert alert-danger">Nome de usuário ou senha incorretos.</div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        {{ form.as_p }}
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-custom btn-lg">Entrar</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <small class="text-muted">Não tem uma conta? <a href="{% url 'cadastro' %}">Cadastre-se</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Ajuste fino para os campos do formulário de login */
+    input {
+        display: block;
+        width: 100%;
+        padding: 0.6rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+    }
+</style>
+{% endblock %}
